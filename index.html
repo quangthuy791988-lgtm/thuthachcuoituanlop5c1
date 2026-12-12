@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thử Thách Cuối Tuần Lớp 5 – Kết Nối Tri Thức Với Cuộc Sống</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Thiết lập font chữ chính và hiệu ứng nhẹ nhàng thân thiện học sinh tiểu học */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 50%, #fdf2f8 100%);
+      min-height: 100vh;
+    }
+
+    /* Tùy chỉnh thanh cuộn cho danh sách tuần */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Thương hiệu -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 truncate">
+            Thử Thách Cuối Tuần Lớp 5
+          </h1>
+          <p class="text-xs sm:text-sm text-sky-700 font-medium truncate">
+            Kết Nối Tri Thức Với Cuộc Sống • 35 Tuần Học
+          </p>
+        </div>
+      </div>
+
+      <!-- Thống kê sao, huy hiệu & âm thanh -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm shadow-sm">
+          <span>⭐</span>
+          <span id="totalStarsDisplay">0</span>
+          <span class="hidden sm:inline font-semibold text-amber-700">Sao</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-purple-50 border border-purple-200 text-purple-800 px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm shadow-sm">
+          <span>🏅</span>
+          <span id="totalBadgesDisplay">0/35</span>
+          <span class="hidden md:inline font-semibold text-purple-700">Huy hiệu</span>
+        </div>
+
+        <button
+          id="soundToggleBtn"
+          type="button"
+          class="flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 active:scale-95 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-2xl font-semibold text-xs sm:text-sm transition cursor-pointer"
+          aria-label="Bật hoặc tắt âm thanh"
+        >
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline">Âm thanh: Bật</span>
+        </button>
+
+        <button
+          id="openProgressModalBtn"
+          type="button"
+          class="flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 active:scale-95 border border-sky-200 text-sky-800 px-3 py-1.5 rounded-2xl font-semibold text-xs sm:text-sm transition cursor-pointer"
+        >
+          <span>📊</span>
+          <span class="hidden sm:inline">Hồ sơ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Khung thông báo nổi thay thế alert() -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-2.5">
+    <span id="toastIcon">✨</span>
+    <span id="toastMessage">Thông báo</span>
+  </div>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <!-- Bộ chọn 35 tuần học -->
+    <section class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-sky-100 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span>🗓️</span>
+            <span>Chọn Tuần Thử Thách (Tuần 1 – Tuần 35)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Mỗi tuần gồm 15 câu hỏi (5 Toán, 5 Tiếng Việt, 5 Tiếng Anh). Câu 1–4: <strong class="text-amber-600">+10 sao</strong> • Câu 5 Tư duy nâng cao: <strong class="text-purple-600">+20 sao</strong> & mở khóa <strong class="text-emerald-700">Huy hiệu Nhà Tư Duy Nhí</strong>.
+          </p>
+        </div>
+
+        <!-- Dropdown chọn nhanh & nút tuần trước / sau -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="prevWeekBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition cursor-pointer"
+            title="Tuần trước"
+          >
+            ◀
+          </button>
+          <select
+            id="weekSelectDropdown"
+            aria-label="Chọn nhanh tuần từ 1 đến 35"
+            class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer"
+          ></select>
+          <button
+            id="nextWeekBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition cursor-pointer"
+            title="Tuần sau"
+          >
+            ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- Lưới 35 ô chọn tuần -->
+      <div id="weekGridContainer" class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-10 lg:grid-cols-12 gap-2 max-h-48 overflow-y-auto custom-scroll pr-1"></div>
+    </section>
+
+    <!-- Thông tin tuần hiện tại và 3 môn học -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Cột trái: Tổng quan tuần & 3 môn học -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="bg-white rounded-3xl p-5 shadow-md border border-sky-100">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="currentWeekBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-extrabold text-xs sm:text-sm">
+              TUẦN 1
+            </span>
+            <span id="weekCompletionStatus" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+              Chưa hoàn thành
+            </span>
+          </div>
+
+          <h3 id="currentWeekTheme" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+            Chủ đề tuần học
+          </h3>
+          <p id="currentWeekSummary" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Mô tả kết nối tri thức với cuộc sống hằng ngày của học sinh lớp 5.
+          </p>
+
+          <!-- Tiến độ sao trong tuần -->
+          <div class="mt-4 pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
+              <span class="text-slate-700">Sao đạt được tuần này</span>
+              <span id="weekStarsText" class="text-amber-600">0 / 270 ⭐</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div id="weekStarsBar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Huy hiệu Nhà Tư Duy Nhí của tuần -->
+          <div id="weekBadgeCard" class="mt-4 p-3.5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 flex items-center gap-3">
+            <div id="weekBadgeIcon" class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-2xl shrink-0">
+              🔒
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold uppercase tracking-wide text-slate-500" id="weekBadgeStatusLabel">
+                Huy hiệu Nhà Tư Duy Nhí
+              </div>
+              <div class="text-sm font-bold text-slate-800 truncate" id="weekBadgeTitle">
+                Hoàn thành câu 5 nâng cao mỗi môn
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5" id="weekBadgeDesc">
+                Trả lời đúng câu số 5 (Tư duy nâng cao) của Toán, Tiếng Việt và Tiếng Anh để mở khóa!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bộ chọn 3 môn học trong tuần -->
+        <div class="bg-white rounded-3xl p-4 shadow-md border border-sky-100 space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 px-1">
+            Chọn môn học trong tuần
+          </div>
+
+          <button
+            type="button"
+            data-subject="math"
+            class="subject-tab-btn w-full flex items-center justify-between p-3.5 rounded-2xl border-2 transition text-left cursor-pointer"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg font-extrabold">➗</span>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-900">Toán học</div>
+                <div class="text-xs text-slate-500">5 câu hỏi • 4 cơ bản + 1 nâng cao</div>
+              </div>
+            </div>
+            <span id="subjectProgress_math" class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-blue-50 text-blue-700">0/5</span>
+          </button>
+
+          <button
+            type="button"
+            data-subject="vietnamese"
+            class="subject-tab-btn w-full flex items-center justify-between p-3.5 rounded-2xl border-2 transition text-left cursor-pointer"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg font-extrabold">📖</span>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-900">Tiếng Việt</div>
+                <div class="text-xs text-slate-500">5 câu hỏi • 4 cơ bản + 1 nâng cao</div>
+              </div>
+            </div>
+            <span id="subjectProgress_vietnamese" class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700">0/5</span>
+          </button>
+
+          <button
+            type="button"
+            data-subject="english"
+            class="subject-tab-btn w-full flex items-center justify-between p-3.5 rounded-2xl border-2 transition text-left cursor-pointer"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-extrabold">🎧</span>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-900">Tiếng Anh</div>
+                <div class="text-xs text-slate-500">5 câu hỏi • Có nút nghe đọc chuẩn</div>
+              </div>
+            </div>
+            <span id="subjectProgress_english" class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700">0/5</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cột phải: Khu vực làm câu hỏi tương tác -->
+      <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-sky-100 min-h-[480px] flex flex-col justify-between">
+        <div>
+          <!-- Thanh chuyển 5 câu của môn hiện tại -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap" id="questionPillsContainer"></div>
+
+            <div class="flex items-center gap-2">
+              <span id="questionLevelBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                Cơ bản • +10 Sao
+              </span>
+            </div>
+          </div>
+
+          <!-- Nội dung câu hỏi -->
+          <div id="questionCard" class="mt-5 animate-pop">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1.5 flex-1">
+                <div id="questionContextTag" class="text-xs font-bold text-sky-700 uppercase tracking-wider">
+                  Kết nối cuộc sống
+                </div>
+                <h4 id="questionPrompt" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                  Đang tải câu hỏi...
+                </h4>
+              </div>
+
+              <!-- Nút đọc tiếng Anh bằng SpeechSynthesis -->
+              <div id="englishAudioControls" class="hidden flex items-center gap-2 shrink-0">
+                <button
+                  id="speakQuestionBtn"
+                  type="button"
+                  class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+                >
+                  <span>🔊</span>
+                  <span>Nghe đọc Tiếng Anh</span>
+                </button>
+                <button
+                  id="speakSlowBtn"
+                  type="button"
+                  class="flex items-center gap-1 px-3 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 border border-emerald-200 text-emerald-800 font-bold text-xs transition cursor-pointer"
+                  title="Đọc chậm dễ nghe"
+                >
+                  <span>🐢</span>
+                  <span>Chậm</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Gợi ý ngữ cảnh / câu tiếng Anh -->
+            <div id="questionSubtextBox" class="mt-3 p-3.5 rounded-2xl bg-sky-50/80 border border-sky-100 text-sm text-slate-700 leading-relaxed"></div>
+
+            <!-- Các đáp án lựa chọn -->
+            <div id="optionsContainer" class="mt-5 grid grid-cols-1 gap-3"></div>
+
+            <!-- Hộp giải thích kết quả sau khi trả lời -->
+            <div id="feedbackBox" class="hidden mt-5 p-4 rounded-2xl border text-sm leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Thanh điều hướng câu hỏi phía dưới -->
+        <div class="mt-7 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="prevQuestionBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition cursor-pointer"
+          >
+            ← Câu trước
+          </button>
+
+          <div class="text-xs sm:text-sm font-bold text-slate-500" id="questionCounterText">
+            Câu 1 / 5
+          </div>
+
+          <button
+            id="nextQuestionBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cửa sổ Hồ sơ học tập & Huy hiệu -->
+  <div id="progressModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-sky-100 max-h-[88vh] overflow-y-auto custom-scroll animate-pop">
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <h3 class="text-xl font-extrabold text-slate-900">🏆 Hồ Sơ Học Tập Lớp 5</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Dữ liệu tự động lưu trên trình duyệt của bạn (localStorage)</p>
+        </div>
+        <button
+          id="closeProgressModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5">
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="text-xs font-bold text-amber-700">Tổng số sao</div>
+          <div id="modalTotalStars" class="text-2xl font-extrabold text-amber-900 mt-1">0 ⭐</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200">
+          <div class="text-xs font-bold text-purple-700">Huy hiệu Nhà Tư Duy Nhí</div>
+          <div id="modalTotalBadges" class="text-2xl font-extrabold text-purple-900 mt-1">0 / 35</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="text-xs font-bold text-emerald-700">Tuần đã hoàn thành</div>
+          <div id="modalCompletedWeeks" class="text-2xl font-extrabold text-emerald-900 mt-1">0 / 35</div>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-extrabold text-slate-800 mb-2.5">Bộ sưu tập Huy hiệu Nhà Tư Duy Nhí (35 Tuần)</h4>
+        <div id="badgesGridModal" class="grid grid-cols-5 sm:grid-cols-7 gap-2"></div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button
+          id="resetProgressBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition cursor-pointer"
+        >
+          Đặt lại toàn bộ tiến độ
+        </button>
+        <button
+          id="closeProgressModalBtnBottom"
+          type="button"
+          class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+        >
+          Đóng lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. HỆ THỐNG ÂM THANH WEB AUDIO API & ĐỌC TIẾNG ANH SPEECHSYNTHESIS
+     * =========================================================================
+     */
+    const SoundManager = (() => {
+      let audioCtx = null;
+      let enabled = true;
+
+      function ensureContext() {
+        if (!enabled) return null;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = 'sine', delay = 0, gainPeak = 0.14) {
+        const ctx = ensureContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (err) {
+          // Bỏ qua lỗi âm thanh trên trình duyệt hạn chế
+        }
+      }
+
+      return {
+        isEnabled: () => enabled,
+        setEnabled: (val) => {
+          enabled = Boolean(val);
+          if (enabled) ensureContext();
+        },
+        playClick: () => playTone(520, 0.07, 'triangle', 0, 0.08),
+        playCorrect: () => {
+          playTone(523.25, 0.14, 'triangle', 0, 0.14);
+          playTone(659.25, 0.14, 'triangle', 0.1, 0.14);
+          playTone(783.99, 0.25, 'sine', 0.2, 0.16);
+        },
+        playWrong: () => {
+          playTone(260, 0.18, 'sawtooth', 0, 0.09);
+          playTone(205, 0.24, 'sawtooth', 0.14, 0.09);
+        },
+        playBadgeUnlock: () => {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, idx) => playTone(n, 0.22, 'triangle', idx * 0.11, 0.15));
+        }
+      };
+    })();
+
+    const SpeechHelper = (() => {
+      function speakEnglish(text, rate = 0.95) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Trình duyệt của bạn chưa hỗ trợ đọc văn bản SpeechSynthesis.', '⚠️');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'en-US';
+          utterance.rate = rate;
+          utterance.pitch = 1.05;
+
+          const voices = window.speechSynthesis.getVoices();
+          const enVoice =
+            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
+            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+          if (enVoice) utterance.voice = enVoice;
+
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          showToast('Không thể phát âm thanh Tiếng Anh lúc này.', '⚠️');
+        }
+      }
+
+      return { speakEnglish };
+    })();
+
+    /**
+     * =========================================================================
+     * 2. DỮ LIỆU 35 TUẦN HỌC & BỘ SINH 15 CÂU HỎI MỖI TUẦN
+     *    - Mỗi tuần: 5 Toán + 5 Tiếng Việt + 5 Tiếng Anh = 15 câu
+     *    - Câu 1-4: Cơ bản (+10 sao)
+     *    - Câu 5: Tư duy nâng cao (+20 sao)
+     *    - Mở khóa Huy hiệu Nhà Tư Duy Nhí khi trả lời đúng cả 3 câu số 5
+     *      (hoặc hoàn thành xuất sắc tư duy nâng cao của tuần)
+     * =========================================================================
+     */
+    const WEEKLY_THEMES = [
+      { week: 1, theme: 'Mái Trường Mến Yêu & Phân Số Gần Gũi', context: 'Sắp xếp sách vở, chia đều đồ dùng học tập đầu năm.' },
+      { week: 2, theme: 'Gia Đình Ấm Áp & Hỗn Số Trong Đời Sống', context: 'Đo chiều cao, đong nguyên liệu nấu ăn cùng gia đình.' },
+      { week: 3, theme: 'Thiên Nhiên Quanh Em & Phép Cộng, Trừ Phân Số', context: 'Tính diện tích luống rau, lượng nước tưới cây mỗi ngày.' },
+      { week: 4, theme: 'Đôi Cánh Tuổi Thơ & Phép Nhân, Chia Phân Số', context: 'Chia đều phần quà, tính quãng đường đi bộ tới trường.' },
+      { week: 5, theme: 'Bầu Trời Quê Hương & Số Thập Phân Đầu Tiên', context: 'Đọc số đo nhiệt độ, cân nặng hoa quả mùa thu.' },
+      { week: 6, theme: 'Người Bạn Đồng Hành & Hàng Của Số Thập Phân', context: 'So sánh chiều dài bút chì, quãng đường chạy tiếp sức.' },
+      { week: 7, theme: 'Khám Phá Thế Giới & Cộng, Trừ Số Thập Phân', context: 'Tính tổng tiền mua dụng cụ học tập, tiền thừa trả lại.' },
+      { week: 8, theme: 'Yêu Thương Lan Tỏa & Nhân Số Thập Phân', context: 'Tính khối lượng gạo ủng hộ, chi phí chuyến đi dã ngoại.' },
+      { week: 9, theme: 'Giữ Gìn Môi Trường & Chia Số Thập Phân', context: 'Phân loại rác tái chế, chia đều nước sạch cho các lớp.' },
+      { week: 10, theme: 'Ước Mơ Xanh & Tỉ Số Phần Trăm', context: 'Tỉ lệ cây xanh trong sân trường, phần trăm pin điện thoại.' },
+      { week: 11, theme: 'Làng Nghề Truyền Thống & Bài Toán Tỉ Số Phần Trăm', context: 'Tính phần trăm sản phẩm gốm đạt chuẩn, giảm giá sách.' },
+      { week: 12, theme: 'Nhịp Điệu Bốn Mùa & Hình Tam Giác Quen Thuộc', context: 'Nhận biết biển báo giao thông, mái nhà, cánh buồm.' },
+      { week: 13, theme: 'Hành Trình Khám Phá & Diện Tích Hình Tam Giác', context: 'Tính diện tích mảnh vườn hình tam giác, cờ tam giác.' },
+      { week: 14, theme: 'Tự Hào Truyền Thống & Hình Thang Trong Cuộc Sống', context: 'Quan sát mặt cắt kênh mương, chiếc thang, thửa ruộng.' },
+      { week: 15, theme: 'Chung Tay Vì Cộng Đồng & Diện Tích Hình Thang', context: 'Tính diện tích khu đất trồng hoa, sân chơi hình thang.' },
+      { week: 16, theme: 'Ánh Sáng Tri Thức & Hình Tròn & Chu Vi', context: 'Tính chu vi bồn hoa tròn, vòng quay bánh xe đạp.' },
+      { week: 17, theme: 'Ôn Tập Học Kì I & Diện Tích Hình Tròn', context: 'Tính diện tích mặt bàn tròn, thảm trải sàn phòng đọc.' },
+      { week: 18, theme: 'Vươn Tới Tương Lai & Biểu Đồ Thống Kê', context: 'Đọc số liệu sách thư viện, số học sinh tham gia CLB.' },
+      { week: 19, theme: 'Mùa Xuân Tươi Đẹp & Hình Hộp Chữ Nhật', context: 'Quan sát hộp quà, bể cá, viên gạch xây nhà.' },
+      { week: 20, theme: 'Sức Mạnh Đoàn Kết & Diện Tích Hộp Chữ Nhật', context: 'Tính giấy gói quà, sơn tường phòng học.' },
+      { week: 21, theme: 'Khám Phá Khoa Học & Hình Lập Phương', context: 'Xúc xắc, khối rubik, hộp lưu niệm hình lập phương.' },
+      { week: 22, theme: 'Công Dân Tương Lai & Diện Tích Hình Lập Phương', context: 'Tính diện tích toàn phần khối gỗ, hộp đựng mô hình.' },
+      { week: 23, theme: 'Biển Đảo Quê Hương & Thể Tích Hình Hộp Chữ Nhật', context: 'Dung tích bể chứa nước, thùng hàng vận chuyển ra đảo.' },
+      { week: 24, theme: 'Những Người Anh Hùng & Thể Tích Hình Lập Phương', context: 'Thể tích khối đá, bể nước mini thí nghiệm khoa học.' },
+      { week: 25, theme: 'Sáng Tạo Không Ngừng & Đơn Vị Đo Thời Gian', context: 'Lập thời gian biểu học tập, xem phim, nghỉ ngơi hợp lí.' },
+      { week: 26, theme: 'Bản Hòa Ca Cuộc Sống & Cộng, Trừ Số Đo Thời Gian', context: 'Tính thời gian di chuyển, thời lượng buổi sinh hoạt lớp.' },
+      { week: 27, theme: 'Vòng Quay Thời Gian & Vận Tốc Chuyển Động', context: 'Tính vận tốc đi xe đạp, chạy bộ rèn luyện sức khỏe.' },
+      { week: 28, theme: 'Hành Tinh Xanh & Quãng Đường Chuyển Động', context: 'Tính quãng đường ô tô, tàu hỏa đi qua các tỉnh thành.' },
+      { week: 29, theme: 'Em Yêu Lịch Sử & Thời Gian Chuyển Động', context: 'Tính thời gian hoàn thành chặng đường dã ngoại.' },
+      { week: 30, theme: 'Năng Lượng Sạch & Bài Toán Chuyển Động Đều', context: 'So sánh tốc độ xe điện và xe đạp trên cùng quãng đường.' },
+      { week: 31, theme: 'Kỹ Năng An Toàn & Ôn Tập Số Đo Đại Lượng', context: 'Quy đổi cân nặng, độ dài, diện tích, thể tích trong thực tế.' },
+      { week: 32, theme: 'Thế Giới Số Thông Minh & Ôn Tập Phân Số, Thập Phân', context: 'Tính toán nhanh tỉ lệ dữ liệu và chi phí học tập.' },
+      { week: 33, theme: 'Văn Hóa Đọc & Ôn Tập Hình Học Thực Hành', context: 'Ước lượng diện tích, chu vi, thể tích các vật dụng quen thuộc.' },
+      { week: 34, theme: 'Tự Tin Tỏa Sáng & Giải Toán Có Lời Văn Tổng Hợp', context: 'Vận dụng nhiều bước tính giải quyết tình huống thực tế.' },
+      { week: 35, theme: 'Hành Trang Vào Cấp Hai & Tổng Kết Năm Học', context: 'Chinh phục thử thách cuối năm, sẵn sàng bứt phá.' }
+    ];
+
+    /**
+     * Sinh trọn vẹn 15 câu hỏi cho một tuần bất kì (1..35):
+     * - math: 5 câu (4 cơ bản + 1 nâng cao)
+     * - vietnamese: 5 câu (4 cơ bản + 1 nâng cao)
+     * - english: 5 câu (4 cơ bản + 1 nâng cao)
+     */
+    function buildQuestionsForWeek(weekNum) {
+      const info = WEEKLY_THEMES[weekNum - 1] || WEEKLY_THEMES[0];
+      const w = weekNum;
+
+      // --- 5 CÂU TOÁN HỌC ---
+      const a = (w % 6) + 2;      // 2..7
+      const b = ((w * 2) % 5) + 2; // 2..6
+      const c = (w % 4) + 3;      // 3..6
+      const dec1 = Number((1.5 + (w % 5) * 0.5).toFixed(1));
+      const dec2 = Number((2.0 + ((w + 1) % 4) * 0.5).toFixed(1));
+      const decSum = Number((dec1 + dec2).toFixed(1));
+
+      const mathQuestions = [
+        {
+          id: `w${w}_math_1`,
+          subject: 'math',
+          number: 1,
+          points: 10,
+          isAdvanced: false,
+          context: info.context,
+          prompt: `Tuần ${w}: Trong hoạt động "${info.theme}", bạn An có ${a} quyển vở và Bình có ${b} quyển vở. Hỏi cả hai bạn có tất cả bao nhiêu quyển vở?`,
+          subtext: 'Gợi ý: Thực hiện phép cộng số vở của An và Bình.',
+          options: [
+            `${a + b} quyển vở`,
+            `${a + b + 1} quyển vở`,
+            `${Math.abs(a - b)} quyển vở`,
+            `${a * b} quyển vở`
+          ],
+          correctIndex: 0,
+          explanation: `Tổng số vở của hai bạn là: ${a} + ${b} = ${a + b} (quyển vở).`
+        },
+        {
+          id: `w${w}_math_2`,
+          subject: 'math',
+          number: 2,
+          points: 10,
+          isAdvanced: false,
+          context: info.context,
+          prompt: `Khi đo đạc thực tế ở Tuần ${w}, một sợi dây dài ${dec1} m và một sợi dây khác dài ${dec2} m. Tổng độ dài hai sợi dây là bao nhiêu mét?`,
+          subtext: 'Gợi ý: Cộng hai số thập phân thẳng hàng dấu phẩy.',
+          options: [
+            `${Number((decSum - 0.5).toFixed(1))} m`,
+            `${decSum} m`,
+            `${Number((decSum + 1.0).toFixed(1))} m`,
+            `${Number(Math.abs(dec1 - dec2).toFixed(1))} m`
+          ],
+          correctIndex: 1,
+          explanation: `Ta có: ${dec1} + ${dec2} = ${decSum} (m).`
+        },
+        {
+          id: `w${w}_math_3`,
+          subject: 'math',
+          number: 3,
+          points: 10,
+          isAdvanced: false,
+          context: info.context,
+          prompt: `Một hộp quà có ${c} ngăn, mỗi ngăn xếp được ${a} cuốn truyện. Hỏi hộp quà đó xếp được tất cả bao nhiêu cuốn truyện?`,
+          subtext: 'Gợi ý: Số cuốn truyện = số ngăn × số cuốn mỗi ngăn.',
+          options: [
+            `${c + a} cuốn truyện`,
+            `${c * a + 2} cuốn truyện`,
+            `${c * a} cuốn truyện`,
+            `${c * a - 1} cuốn truyện`
+          ],
+          correctIndex: 2,
+          explanation: `Số cuốn truyện xếp được là: ${c} × ${a} = ${c * a} (cuốn).`
+        },
+        {
+          id: `w${w}_math_4`,
+          subject: 'math',
+          number: 4,
+          points: 10,
+          isAdvanced: false,
+          context: info.context,
+          prompt: `Lớp 5A trồng được ${w * 2 + 10} cây xanh, lớp 5B trồng ít hơn lớp 5A là ${b} cây. Hỏi lớp 5B trồng được bao nhiêu cây xanh?`,
+          subtext: 'Gợi ý: Số cây lớp 5B = số cây lớp 5A − phần ít hơn.',
+          options: [
+            `${w * 2 + 10 + b} cây`,
+            `${w * 2 + 10 - b * 2} cây`,
+            `${w * 2 + 10} cây`,
+            `${w * 2 + 10 - b} cây`
+          ],
+          correctIndex: 3,
+          explanation: `Lớp 5B trồng được: ${w * 2 + 10} − ${b} = ${w * 2 + 10 - b} (cây xanh).`
+        },
+        {
+          id: `w${w}_math_5`,
+          subject: 'math',
+          number: 5,
+          points: 20,
+          isAdvanced: true,
+          context: `Tư duy nâng cao • ${info.theme}`,
+          prompt: `Một khu vườn hình chữ nhật có chiều dài gấp ${b} lần chiều rộng. Nếu tăng chiều rộng thêm ${a} m thì diện tích tăng thêm ${a * (b * 4)} m². Chiều dài khu vườn là bao nhiêu mét?`,
+          subtext: 'Thử thách tư duy: Phần diện tích tăng thêm là một hình chữ nhật có chiều rộng mới là ' + a + ' m.',
+          options: [
+            `${b * 4} m`,
+            `${b * 2} m`,
+            `${b * 6} m`,
+            `${b * 3} m`
+          ],
+          correctIndex: 0,
+          explanation: `Chiều dài khu vườn là: (${a * (b * 4)}) : ${a} = ${b * 4} (m).`
+        }
+      ];
+
+      // --- 5 CÂU TIẾNG VIỆT ---
+      const tvBank = [
+        {
+          prompt: `Trong câu: "Ánh nắng ban mai dịu dàng trải trên mái trường thân yêu", từ ngữ nào chỉ đặc điểm?`,
+          subtext: 'Nhận diện từ ngữ miêu tả tính chất, sắc thái của sự vật.',
+          options: ['dịu dàng', 'ánh nắng', 'mái trường', 'trải trên'],
+          correctIndex: 0,
+          explanation: '"Dịu dàng" là tính từ chỉ đặc điểm nhẹ nhàng, êm ái của ánh nắng.'
+        },
+        {
+          prompt: `Từ nào dưới đây viết đúng chính tả và phù hợp với chủ đề "${info.theme}"?`,
+          subtext: 'Chú ý phân biệt âm đầu s/x, tr/ch hoặc thanh hỏi/ngã.',
+          options: ['sẻ chia yêu thương', 'xẻ chia yêu thương', 'sẻ chia iêu thương', 'sẻ chja yêu thương'],
+          correctIndex: 0,
+          explanation: '"Sẻ chia" nghĩa là san sẻ, cùng chia sẻ với người khác.'
+        },
+        {
+          prompt: `Cặp từ nào sau đây là cặp từ trái nghĩa gần gũi trong đời sống?`,
+          subtext: 'Tìm hai từ có ý nghĩa đối lập nhau.',
+          options: ['chăm chỉ – lười biếng', 'đoàn kết – gắn bó', 'tươi đẹp – xinh xắn', 'nhanh nhẹn – hoạt bát'],
+          correctIndex: 0,
+          explanation: '"Chăm chỉ" trái nghĩa với "lười biếng". Các cặp còn lại là từ đồng nghĩa.'
+        },
+        {
+          prompt: `Dấu gạch ngang trong câu: "Lan – lớp trưởng lớp 5A – luôn giúp đỡ các bạn" có tác dụng gì?`,
+          subtext: 'Quan sát vị trí hai dấu gạch ngang trong câu.',
+          options: [
+            'Đánh dấu lời nói trực tiếp của nhân vật',
+            'Đánh dấu bộ phận chú thích, giải thích thêm trong câu',
+            'Nối các từ ngữ trong một liên danh',
+            'Thay cho dấu hai chấm ở đầu đoạn'
+          ],
+          correctIndex: 1,
+          explanation: 'Hai dấu gạch ngang kẹp giữa "lớp trưởng lớp 5A" dùng để chú thích thêm thông tin về bạn Lan.'
+        },
+        {
+          prompt: `Câu nào dưới đây là câu ghép thể hiện quan hệ nguyên nhân – kết quả?`,
+          subtext: 'Tư duy nâng cao: Phân tích mối liên hệ giữa các vế câu ghép.',
+          options: [
+            'Vì bạn Nam chăm chỉ luyện tập nên bạn ấy đạt giải cao.',
+            'Mùa xuân đến, hoa đào nở rộ khắp bản làng.',
+            'Em thích đọc sách và bạn Minh cũng thích đọc sách.',
+            'Trời càng về trưa thì nắng càng gay gắt.'
+          ],
+          correctIndex: 0,
+          explanation: 'Cặp quan hệ từ "Vì ... nên ..." nối hai vế câu ghép biểu thị quan hệ nguyên nhân – kết quả.'
+        }
+      ];
+
+      // Xoay vòng câu hỏi theo tuần để mỗi tuần có sắc thái riêng mà vẫn chuẩn kiến thức lớp 5
+      const vietnameseQuestions = tvBank.map((item, idx) => {
+        const shift = (w + idx) % 2;
+        const personalizedPrompt =
+          idx === 0 && shift === 1
+            ? `Trong đoạn văn về "${info.theme}", từ nào là danh từ chỉ sự vật?`
+            : item.prompt;
+
+        if (idx === 0 && shift === 1) {
+          return {
+            id: `w${w}_tv_1`,
+            subject: 'vietnamese',
+            number: 1,
+            points: 10,
+            isAdvanced: false,
+            context: info.context,
+            prompt: personalizedPrompt,
+            subtext: 'Danh từ chỉ người, vật, hiện tượng, khái niệm hoặc đơn vị.',
+            options: ['quyển sách', 'chăm ngoan', 'chạy nhảy', 'rất đẹp'],
+            correctIndex: 0,
+            explanation: '"Quyển sách" là danh từ chỉ sự vật quen thuộc của học sinh.'
+          };
+        }
+
+        return {
+          id: `w${w}_tv_${idx + 1}`,
+          subject: 'vietnamese',
+          number: idx + 1,
+          points: idx === 4 ? 20 : 10,
+          isAdvanced: idx === 4,
+          context: idx === 4 ? `Tư duy nâng cao • ${info.theme}` : info.context,
+          prompt: personalizedPrompt,
+          subtext: item.subtext,
+          options: item.options,
+          correctIndex: item.correctIndex,
+          explanation: item.explanation
+        };
+      });
+
+      // --- 5 CÂU TIẾNG ANH (CÓ SPEECHSYNTHESIS) ---
+      const enBank = [
+        {
+          speakText: 'I ride my bicycle to school every morning.',
+          prompt: 'Listen and choose the correct meaning of the sentence:',
+          subtext: 'Sentence: "I ride my bicycle to school every morning."',
+          options: [
+            'Mình đi xe đạp tới trường mỗi buổi sáng.',
+            'Mình đi bộ tới công viên vào buổi chiều.',
+            'Mình đang đọc sách cùng bố mẹ ở nhà.',
+            'Mình thích chơi bóng đá vào cuối tuần.'
+          ],
+          correctIndex: 0,
+          explanation: '"Ride my bicycle to school every morning" có nghĩa là đi xe đạp đến trường mỗi sáng.'
+        },
+        {
+          speakText: 'What is your favorite subject at school?',
+          prompt: 'Choose the best answer to complete the dialogue:',
+          subtext: 'A: "What is your favorite subject at school?" — B: "________"',
+          options: [
+            'I like English and Math.',
+            'It is a sunny day today.',
+            'I live in Hai Phong.',
+            'She is ten years old.'
+          ],
+          correctIndex: 0,
+          explanation: 'Câu hỏi "What is your favorite subject at school?" hỏi về môn học yêu thích ở trường.'
+        },
+        {
+          speakText: 'We should plant more trees to protect the environment.',
+          prompt: 'Which word fits the blank? "We should plant more trees to ________ the environment."',
+          subtext: 'Topic: Protecting nature and green living.',
+          options: ['protect', 'draw', 'cook', 'sleep'],
+          correctIndex: 0,
+          explanation: '"Protect the environment" nghĩa là bảo vệ môi trường.'
+        },
+        {
+          speakText: 'She is helping her mother in the kitchen.',
+          prompt: 'Listen carefully and select the right picture description:',
+          subtext: 'Sentence: "She is helping her mother in the kitchen."',
+          options: [
+            'Cô ấy đang giúp mẹ trong nhà bếp.',
+            'Anh ấy đang tưới hoa ngoài sân vườn.',
+            'Họ đang đi dã ngoại trên núi.',
+            'Các bạn đang hát trong lớp học.'
+          ],
+          correctIndex: 0,
+          explanation: '"Helping her mother in the kitchen" nghĩa là giúp mẹ trong nhà bếp.'
+        },
+        {
+          speakText: 'If we save water and electricity every day, our earth will be greener.',
+          prompt: 'Advanced Thinking: What does this sentence encourage us to do?',
+          subtext: 'Sentence: "If we save water and electricity every day, our earth will be greener."',
+          options: [
+            'Tiết kiệm điện, nước hằng ngày để Trái Đất xanh hơn.',
+            'Chỉ dùng điện vào ban đêm và không dùng nước.',
+            'Mua thật nhiều đồ chơi nhựa mới.',
+            'Không cần tắt đèn khi ra khỏi phòng.'
+          ],
+          correctIndex: 0,
+          explanation: 'Câu khuyến khích tiết kiệm nước và điện mỗi ngày để bảo vệ hành tinh xanh.'
+        }
+      ];
+
+      const englishQuestions = enBank.map((item, idx) => {
+        const customSpeak =
+          idx === 0 && w % 2 === 0
+            ? 'We always help our classmates with their homework.'
+            : item.speakText;
+
+        if (idx === 0 && w % 2 === 0) {
+          return {
+            id: `w${w}_en_1`,
+            subject: 'english',
+            number: 1,
+            points: 10,
+            isAdvanced: false,
+            context: `${info.context} (Week ${w})`,
+            prompt: 'Listen and choose the correct meaning:',
+            subtext: `Sentence: "${customSpeak}"`,
+            speakText: customSpeak,
+            options: [
+              'Chúng mình luôn giúp các bạn cùng lớp làm bài tập về nhà.',
+              'Chúng mình thích đi bơi vào mùa hè.',
+              'Hôm nay trời có gió và mây trắng.',
+              'Cậu ấy có một chú mèo màu vàng.'
+            ],
+            correctIndex: 0,
+            explanation: '"Help our classmates with their homework" nghĩa là giúp bạn cùng lớp làm bài tập về nhà.'
+          };
+        }
+
+        return {
+          id: `w${w}_en_${idx + 1}`,
+          subject: 'english',
+          number: idx + 1,
+          points: idx === 4 ? 20 : 10,
+          isAdvanced: idx === 4,
+          context: idx === 4 ? `Advanced Thinking • Week ${w}` : `${info.context} (Week ${w})`,
+          prompt: item.prompt,
+          subtext: item.subtext,
+          speakText: customSpeak,
+          options: item.options,
+          correctIndex: item.correctIndex,
+          explanation: item.explanation
+        };
+      });
+
+      return {
+        math: mathQuestions,
+        vietnamese: vietnameseQuestions,
+        english: englishQuestions
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 3. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ LOCALSTORAGE
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'thu_thach_cuoi_tuan_lop_5_kntt_v1';
+
+    function createDefaultState() {
+      return {
+        selectedWeek: 1,
+        selectedSubject: 'math',
+        selectedQuestionIndex: 0,
+        soundEnabled: true,
+        // answers[questionId] = { chosenIndex: number, isCorrect: boolean, earnedStars: number }
+        answers: {},
+        // badges[weekNumber] = true nếu mở khóa Huy hiệu Nhà Tư Duy Nhí của tuần đó
+        badges: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...createDefaultState(),
+          ...parsed,
+          answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+          badges: parsed.badges && typeof parsed.badges === 'object' ? parsed.badges : {}
+        };
+      } catch (err) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('Không thể lưu dữ liệu vào localStorage.', '⚠️');
+      }
+    }
+
+    let state = loadState();
+    SoundManager.setEnabled(state.soundEnabled);
+
+    // Tính tổng số sao toàn hệ thống
+    function getTotalStars() {
+      return Object.values(state.answers).reduce((sum, item) => sum + (item && item.earnedStars ? item.earnedStars : 0), 0);
+    }
+
+    // Tính số sao của một tuần (tối đa 3 môn * (4*10 + 20) = 180 sao)
+    function getWeekStars(weekNum) {
+      const bundle = buildQuestionsForWeek(weekNum);
+      const allQs = [...bundle.math, ...bundle.vietnamese, ...bundle.english];
+      return allQs.reduce((sum, q) => {
+        const ans = state.answers[q.id];
+        return sum + (ans && ans.earnedStars ? ans.earnedStars : 0);
+      }, 0);
+    }
+
+    // Kiểm tra và mở khóa Huy hiệu Nhà Tư Duy Nhí cho tuần
+    // Điều kiện: Trả lời đúng cả 3 câu số 5 (Tư duy nâng cao) của Toán, Tiếng Việt, Tiếng Anh
+    function evaluateWeekBadge(weekNum) {
+      const bundle = buildQuestionsForWeek(weekNum);
+      const advQs = [bundle.math[4], bundle.vietnamese[4], bundle.english[4]];
+      const unlocked = advQs.every((q) => state.answers[q.id] && state.answers[q.id].isCorrect);
+      const wasUnlocked = Boolean(state.badges[weekNum]);
+
+      if (unlocked) {
+        state.badges[weekNum] = true;
+        if (!wasUnlocked) {
+          SoundManager.playBadgeUnlock();
+          showToast(`Chúc mừng! Bạn mở khóa Huy hiệu Nhà Tư Duy Nhí Tuần ${weekNum}!`, '🏅');
+        }
+      }
+      return Boolean(state.badges[weekNum]);
+    }
+
+    // Kiểm tra tuần đã trả lời đủ 15 câu chưa
+    function isWeekCompleted(weekNum) {
+      const bundle = buildQuestionsForWeek(weekNum);
+      const allQs = [...bundle.math, ...bundle.vietnamese, ...bundle.english];
+      return allQs.every((q) => Boolean(state.answers[q.id]));
+    }
+
+    // Đếm số câu đã trả lời trong một môn của tuần hiện tại
+    function getSubjectAnsweredCount(weekNum, subjectKey) {
+      const bundle = buildQuestionsForWeek(weekNum);
+      const qs = bundle[subjectKey] || [];
+      return qs.filter((q) => Boolean(state.answers[q.id])).length;
+    }
+
+    /**
+     * =========================================================================
+     * 4. HIỂN THỊ GIAO DIỆN (RENDER) & TƯƠNG TÁC NGƯỜI DÙNG
+     * =========================================================================
+     */
+    let toastTimeout = null;
+    function showToast(message, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      const iconEl = document.getElementById('toastIcon');
+      const msgEl = document.getElementById('toastMessage');
+      iconEl.textContent = icon;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function renderHeaderStats() {
+      document.getElementById('totalStarsDisplay').textContent = getTotalStars();
+      const badgeCount = Object.values(state.badges).filter(Boolean).length;
+      document.getElementById('totalBadgesDisplay').textContent = `${badgeCount}/35`;
+
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      if (state.soundEnabled) {
+        soundIcon.textContent = '🔊';
+        soundLabel.textContent = 'Âm thanh: Bật';
+      } else {
+        soundIcon.textContent = '🔇';
+        soundLabel.textContent = 'Âm thanh: Tắt';
+      }
+    }
+
+    function renderWeekSelector() {
+      const dropdown = document.getElementById('weekSelectDropdown');
+      const grid = document.getElementById('weekGridContainer');
+
+      dropdown.innerHTML = '';
+      grid.innerHTML = '';
+
+      for (let w = 1; w <= 35; w++) {
+        const themeObj = WEEKLY_THEMES[w - 1];
+        const opt = document.createElement('option');
+        opt.value = String(w);
+        const completed = isWeekCompleted(w);
+        const hasBadge = Boolean(state.badges[w]);
+        opt.textContent = `Tuần ${w}${hasBadge ? ' 🏅' : completed ? ' ✓' : ''} — ${themeObj.theme.split('&')[0].trim()}`;
+        if (w === state.selectedWeek) opt.selected = true;
+        dropdown.appendChild(opt);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = w === state.selectedWeek;
+        let classes =
+          'py-2 px-1.5 rounded-xl font-extrabold text-xs sm:text-sm border transition flex flex-col items-center justify-center relative cursor-pointer ';
+
+        if (isSelected) {
+          classes += 'bg-sky-600 text-white border-sky-700 shadow-sm scale-[1.02]';
+        } else if (hasBadge) {
+          classes += 'bg-purple-50 text-purple-900 border-purple-300 hover:bg-purple-100';
+        } else if (completed) {
+          classes += 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100';
+        } else {
+          classes += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50 hover:border-sky-300';
+        }
+
+        btn.className = classes;
+        btn.innerHTML = `
+          <span>T${w}</span>
+          <span class="text-[10px] leading-none mt-0.5">${hasBadge ? '🏅' : completed ? '⭐' : '•'}</span>
+        `;
+        btn.title = `Tuần ${w}: ${themeObj.theme}`;
+        btn.addEventListener('click', () => {
+          SoundManager.playClick();
+          selectWeek(w);
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderWeekOverview() {
+      const w = state.selectedWeek;
+      const info = WEEKLY_THEMES[w - 1];
+      const maxWeekStars = 180; // 3 môn * (4*10 + 20)
+      const earnedWeekStars = getWeekStars(w);
+      const pct = Math.min(100, Math.round((earnedWeekStars / maxWeekStars) * 100));
+      const completed = isWeekCompleted(w);
+      const badgeUnlocked = evaluateWeekBadge(w);
+
+      document.getElementById('currentWeekBadge').textContent = `TUẦN ${w} / 35`;
+      document.getElementById('currentWeekTheme').textContent = info.theme;
+      document.getElementById('currentWeekSummary').textContent = info.context;
+
+      const statusEl = document.getElementById('weekCompletionStatus');
+      if (completed) {
+        statusEl.textContent = 'Đã hoàn thành 15/15 câu ✓';
+        statusEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        const totalAnswered =
+          getSubjectAnsweredCount(w, 'math') +
+          getSubjectAnsweredCount(w, 'vietnamese') +
+          getSubjectAnsweredCount(w, 'english');
+        statusEl.textContent = `Đã làm ${totalAnswered}/15 câu`;
+        statusEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800';
+      }
+
+      document.getElementById('weekStarsText').textContent = `${earnedWeekStars} / ${maxWeekStars} ⭐`;
+      document.getElementById('weekStarsBar').style.width = `${pct}%`;
+
+      // Thẻ huy hiệu Nhà Tư Duy Nhí
+      const badgeCard = document.getElementById('weekBadgeCard');
+      const badgeIcon = document.getElementById('weekBadgeIcon');
+      const badgeStatusLabel = document.getElementById('weekBadgeStatusLabel');
+      const badgeTitle = document.getElementById('weekBadgeTitle');
+      const badgeDesc = document.getElementById('weekBadgeDesc');
+
+      if (badgeUnlocked) {
+        badgeCard.className =
+          'mt-4 p-3.5 rounded-2xl border-2 border-purple-300 bg-gradient-to-r from-purple-50 to-amber-50 flex items-center gap-3 shadow-xs';
+        badgeIcon.className =
+          'w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-purple-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-sm';
+        badgeIcon.textContent = '🏅';
+        badgeStatusLabel.textContent = 'ĐÃ MỞ KHÓA HUY HIỆU';
+        badgeStatusLabel.className = 'text-xs font-extrabold uppercase tracking-wide text-purple-700';
+        badgeTitle.textContent = `Nhà Tư Duy Nhí – Tuần ${w}`;
+        badgeDesc.textContent = 'Tuyệt vời! Bạn đã chinh phục trọn vẹn thử thách tư duy nâng cao của tuần.';
+      } else {
+        badgeCard.className =
+          'mt-4 p-3.5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 flex items-center gap-3';
+        badgeIcon.className =
+          'w-12 h-12 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-2xl shrink-0';
+        badgeIcon.textContent = '🔒';
+        badgeStatusLabel.textContent = 'HUY HIỆU NHÀ TƯ DUY NHÍ';
+        badgeStatusLabel.className = 'text-xs font-extrabold uppercase tracking-wide text-slate-500';
+        badgeTitle.textContent = `Chưa mở khóa – Tuần ${w}`;
+        badgeDesc.textContent = 'Trả lời đúng câu số 5 (Tư duy nâng cao, +20 sao) ở cả 3 môn để nhận huy hiệu.';
+      }
+
+      // Cập nhật tiến độ từng môn
+      ['math', 'vietnamese', 'english'].forEach((subj) => {
+        const count = getSubjectAnsweredCount(w, subj);
+        const badgeEl = document.getElementById(`subjectProgress_${subj}`);
+        if (badgeEl) badgeEl.textContent = `${count}/5`;
+      });
+
+      // Tô sáng môn đang chọn
+      document.querySelectorAll('.subject-tab-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-subject') === state.selectedSubject;
+        btn.className = isCurrent
+          ? 'subject-tab-btn w-full flex items-center justify-between p-3.5 rounded-2xl border-2 border-sky-500 bg-sky-50/70 shadow-xs transition text-left cursor-pointer'
+          : 'subject-tab-btn w-full flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-100 hover:border-sky-200 bg-white transition text-left cursor-pointer';
+      });
+    }
+
+    function renderQuestionView() {
+      const bundle = buildQuestionsForWeek(state.selectedWeek);
+      const subjectList = bundle[state.selectedSubject] || bundle.math;
+      const qIndex = Math.max(0, Math.min(4, state.selectedQuestionIndex));
+      state.selectedQuestionIndex = qIndex;
+      const q = subjectList[qIndex];
+      const savedAnswer = state.answers[q.id] || null;
+
+      // Render 5 nút chọn câu 1..5
+      const pillsContainer = document.getElementById('questionPillsContainer');
+      pillsContainer.innerHTML = '';
+      subjectList.forEach((item, idx) => {
+        const ans = state.answers[item.id];
+        const isCurrent = idx === qIndex;
+        const pill = document.createElement('button');
+        pill.type = 'button';
+
+        let pillClass = 'px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border transition cursor-pointer ';
+        if (isCurrent) {
+          pillClass += 'bg-sky-600 text-white border-sky-700 shadow-xs';
+        } else if (ans && ans.isCorrect) {
+          pillClass += 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100';
+        } else if (ans && !ans.isCorrect) {
+          pillClass += 'bg-rose-50 text-rose-800 border-rose-300 hover:bg-rose-100';
+        } else {
+          pillClass += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50';
+        }
+
+        pill.className = pillClass;
+        pill.textContent = item.isAdvanced ? `Câu ${idx + 1} ★` : `Câu ${idx + 1}`;
+        pill.addEventListener('click', () => {
+          SoundManager.playClick();
+          state.selectedQuestionIndex = idx;
+          saveState();
+          renderQuestionView();
+        });
+        pillsContainer.appendChild(pill);
+      });
+
+      // Nhãn mức độ & sao thưởng
+      const levelBadge = document.getElementById('questionLevelBadge');
+      if (q.isAdvanced) {
+        levelBadge.textContent = 'Tư duy nâng cao • +20 Sao';
+        levelBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-800 border border-purple-200';
+      } else {
+        levelBadge.textContent = 'Cơ bản • +10 Sao';
+        levelBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+      }
+
+      // Nội dung câu hỏi
+      const card = document.getElementById('questionCard');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      document.getElementById('questionContextTag').textContent = q.context;
+      document.getElementById('questionPrompt').textContent = q.prompt;
+      document.getElementById('questionSubtextBox').textContent = q.subtext;
+
+      // Nút nghe đọc tiếng Anh chỉ hiện cho môn Tiếng Anh
+      const enControls = document.getElementById('englishAudioControls');
+      if (state.selectedSubject === 'english' && q.speakText) {
+        enControls.classList.remove('hidden');
+      } else {
+        enControls.classList.add('hidden');
+      }
+
+      // Render các đáp án
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let btnClass =
+          'w-full flex items-center gap-3.5 p-4 rounded-2xl border-2 text-left transition font-semibold text-sm sm:text-base cursor-pointer ';
+
+        if (!savedAnswer) {
+          btnClass += 'border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/50 active:scale-[0.99] text-slate-800';
+        } else {
+          const isChosen = savedAnswer.chosenIndex === idx;
+          const isCorrectOpt = q.correctIndex === idx;
+          if (isCorrectOpt) {
+            btnClass += 'border-emerald-500 bg-emerald-50 text-emerald-950';
+          } else if (isChosen && !isCorrectOpt) {
+            btnClass += 'border-rose-500 bg-rose-50 text-rose-950';
+          } else {
+            btnClass += 'border-slate-100 bg-slate-50/70 text-slate-500';
+          }
+        }
+
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-sm flex items-center justify-center shrink-0">
+            ${letters[idx]}
+          </span>
+          <span class="flex-1 leading-snug">${optText}</span>
+          ${savedAnswer && q.correctIndex === idx ? '<span class="text-lg">✅</span>' : ''}
+          ${savedAnswer && savedAnswer.chosenIndex === idx && q.correctIndex !== idx ? '<span class="text-lg">❌</span>' : ''}
+        `;
+
+        btn.addEventListener('click', () => handleSelectAnswer(q, idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Hộp phản hồi & giải thích
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (savedAnswer) {
+        feedbackBox.classList.remove('hidden');
+        if (savedAnswer.isCorrect) {
+          feedbackBox.className =
+            'mt-5 p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-950 text-sm leading-relaxed';
+          feedbackBox.innerHTML = `
+            <div class="font-extrabold text-emerald-800 mb-1">
+              🎉 Chính xác! Bạn nhận được +${savedAnswer.earnedStars} sao!
+            </div>
+            <div>${q.explanation}</div>
+          `;
+        } else {
+          feedbackBox.className =
+            'mt-5 p-4 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-sm leading-relaxed';
+          feedbackBox.innerHTML = `
+            <div class="font-extrabold text-rose-800 mb-1">
+              💡 Chưa đúng rồi, cùng xem giải thích nhé!
+            </div>
+            <div>${q.explanation}</div>
+          `;
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+        feedbackBox.innerHTML = '';
+      }
+
+      // Cập nhật bộ đếm và nút điều hướng câu
+      document.getElementById('questionCounterText').textContent = `Câu ${qIndex + 1} / 5`;
+      document.getElementById('prevQuestionBtn').disabled = qIndex === 0;
+      document.getElementById('prevQuestionBtn').classList.toggle('opacity-40', qIndex === 0);
+
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      if (qIndex < 4) {
+        nextBtn.textContent = 'Câu tiếp theo →';
+      } else {
+        nextBtn.textContent = 'Sang môn tiếp theo →';
+      }
+    }
+
+    function handleSelectAnswer(question, chosenIndex) {
+      const existing = state.answers[question.id];
+      const isCorrect = chosenIndex === question.correctIndex;
+
+      // Chỉ cộng sao lần đầu trả lời đúng để tránh gian lận cộng dồn vô hạn
+      let earnedStars = existing ? existing.earnedStars : 0;
+      if (!existing && isCorrect) {
+        earnedStars = question.points;
+      }
+
+      state.answers[question.id] = {
+        chosenIndex,
+        isCorrect,
+        earnedStars
+      };
+
+      if (isCorrect) {
+        SoundManager.playCorrect();
+      } else {
+        SoundManager.playWrong();
+      }
+
+      evaluateWeekBadge(state.selectedWeek);
+      saveState();
+      renderAll();
+    }
+
+    function renderProgressModal() {
+      const totalStars = getTotalStars();
+      const badgeCount = Object.values(state.badges).filter(Boolean).length;
+      let completedWeeksCount = 0;
+
+      const badgesGrid = document.getElementById('badgesGridModal');
+      badgesGrid.innerHTML = '';
+
+      for (let w = 1; w <= 35; w++) {
+        if (isWeekCompleted(w)) completedWeeksCount++;
+        const unlocked = Boolean(state.badges[w]);
+
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = unlocked
+          ? 'p-2.5 rounded-2xl bg-purple-50 border-2 border-purple-300 text-purple-900 flex flex-col items-center justify-center shadow-2xs cursor-pointer'
+          : 'p-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-400 flex flex-col items-center justify-center cursor-pointer';
+        tile.innerHTML = `
+          <span class="text-lg">${unlocked ? '🏅' : '🔒'}</span>
+          <span class="text-xs font-extrabold mt-0.5">T${w}</span>
+        `;
+        tile.title = unlocked
+          ? `Huy hiệu Nhà Tư Duy Nhí Tuần ${w} (Đã mở khóa)`
+          : `Huy hiệu Tuần ${w} (Chưa mở khóa)`;
+        tile.addEventListener('click', () => {
+          selectWeek(w);
+          closeProgressModal();
+        });
+        badgesGrid.appendChild(tile);
+      }
+
+      document.getElementById('modalTotalStars').textContent = `${totalStars} ⭐`;
+      document.getElementById('modalTotalBadges').textContent = `${badgeCount} / 35`;
+      document.getElementById('modalCompletedWeeks').textContent = `${completedWeeksCount} / 35`;
+    }
+
+    function renderAll() {
+      renderHeaderStats();
+      renderWeekSelector();
+      renderWeekOverview();
+      renderQuestionView();
+    }
+
+    function selectWeek(weekNum) {
+      const clamped = Math.max(1, Math.min(35, Number(weekNum) || 1));
+      state.selectedWeek = clamped;
+      state.selectedQuestionIndex = 0;
+      saveState();
+      renderAll();
+    }
+
+    function openProgressModal() {
+      renderProgressModal();
+      document.getElementById('progressModal').classList.remove('hidden');
+    }
+
+    function closeProgressModal() {
+      document.getElementById('progressModal').classList.add('hidden');
+    }
+
+    /**
+     * =========================================================================
+     * 5. GẮN KẾT SỰ KIỆN GIAO DIỆN
+     * =========================================================================
+     */
+    function bindEvents() {
+      document.getElementById('weekSelectDropdown').addEventListener('change', (e) => {
+        SoundManager.playClick();
+        selectWeek(Number(e.target.value));
+      });
+
+      document.getElementById('prevWeekBtn').addEventListener('click', () => {
+        SoundManager.playClick();
+        const prev = state.selectedWeek > 1 ? state.selectedWeek - 1 : 35;
+        selectWeek(prev);
+      });
+
+      document.getElementById('nextWeekBtn').addEventListener('click', () => {
+        SoundManager.playClick();
+        const next = state.selectedWeek < 35 ? state.selectedWeek + 1 : 1;
+        selectWeek(next);
+      });
+
+      document.querySelectorAll('.subject-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundManager.playClick();
+          const subj = btn.getAttribute('data-subject');
+          if (subj) {
+            state.selectedSubject = subj;
+            state.selectedQuestionIndex = 0;
+            saveState();
+            renderAll();
+          }
+        });
+      });
+
+      document.getElementById('prevQuestionBtn').addEventListener('click', () => {
+        SoundManager.playClick();
+        if (state.selectedQuestionIndex > 0) {
+          state.selectedQuestionIndex -= 1;
+          saveState();
+          renderQuestionView();
+        }
+      });
+
+      document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+        SoundManager.playClick();
+        if (state.selectedQuestionIndex < 4) {
+          state.selectedQuestionIndex += 1;
+          saveState();
+          renderQuestionView();
+        } else {
+          const order = ['math', 'vietnamese', 'english'];
+          const currIdx = order.indexOf(state.selectedSubject);
+          const nextSubj = order[(currIdx + 1) % order.length];
+          state.selectedSubject = nextSubj;
+          state.selectedQuestionIndex = 0;
+          saveState();
+          renderAll();
+          const labelMap = { math: 'Toán học', vietnamese: 'Tiếng Việt', english: 'Tiếng Anh' };
+          showToast(`Chuyển sang môn ${labelMap[nextSubj]}!`, '📘');
+        }
+      });
+
+      // Nút nghe đọc tiếng Anh
+      document.getElementById('speakQuestionBtn').addEventListener('click', () => {
+        const bundle = buildQuestionsForWeek(state.selectedWeek);
+        const q = bundle.english[state.selectedQuestionIndex];
+        if (q && q.speakText) {
+          SpeechHelper.speakEnglish(q.speakText, 0.95);
+        }
+      });
+
+      document.getElementById('speakSlowBtn').addEventListener('click', () => {
+        const bundle = buildQuestionsForWeek(state.selectedWeek);
+        const q = bundle.english[state.selectedQuestionIndex];
+        if (q && q.speakText) {
+          SpeechHelper.speakEnglish(q.speakText, 0.72);
+        }
+      });
+
+      // Bật / tắt âm thanh
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        SoundManager.setEnabled(state.soundEnabled);
+        saveState();
+        renderHeaderStats();
+        if (state.soundEnabled) {
+          SoundManager.playClick();
+          showToast('Đã bật âm thanh phản hồi!', '🔊');
+        } else {
+          showToast('Đã tắt âm thanh.', '🔇');
+        }
+      });
+
+      // Hồ sơ & đặt lại tiến độ
+      document.getElementById('openProgressModalBtn').addEventListener('click', () => {
+        SoundManager.playClick();
+        openProgressModal();
+      });
+      document.getElementById('closeProgressModalBtn').addEventListener('click', closeProgressModal);
+      document.getElementById('closeProgressModalBtnBottom').addEventListener('click', closeProgressModal);
+
+      document.getElementById('progressModal').addEventListener('click', (e) => {
+        if (e.target.id === 'progressModal') closeProgressModal();
+      });
+
+      let confirmResetArmed = false;
+      const resetBtn = document.getElementById('resetProgressBtn');
+      resetBtn.addEventListener('click', () => {
+        if (!confirmResetArmed) {
+          confirmResetArmed = true;
+          resetBtn.textContent = 'Bấm lần nữa để xác nhận xóa';
+          showToast('Bấm nút đặt lại thêm lần nữa để xóa toàn bộ sao & huy hiệu.', '⚠️');
+          setTimeout(() => {
+            confirmResetArmed = false;
+            resetBtn.textContent = 'Đặt lại toàn bộ tiến độ';
+          }, 4000);
+          return;
+        }
+        state = createDefaultState();
+        saveState();
+        confirmResetArmed = false;
+        resetBtn.textContent = 'Đặt lại toàn bộ tiến độ';
+        renderAll();
+        renderProgressModal();
+        showToast('Đã đặt lại toàn bộ tiến độ học tập.', '🔄');
+      });
+
+      // Nạp danh sách giọng đọc tiếng Anh khi trình duyệt sẵn sàng
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
+    }
+
+    // Khởi tạo ứng dụng
+    document.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
